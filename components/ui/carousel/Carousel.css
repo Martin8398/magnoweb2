@@ -1,0 +1,65 @@
+.clients-wrapper {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+
+  /* Fade real, no overlay */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.clients-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 45s linear infinite;
+}
+
+.client-logo {
+  flex: 0 0 auto;
+  width: 160px; /* coherente con tus logos 200x200 */
+  margin: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.client-logo img {
+  height: 120px;
+  width: auto;
+  opacity: 0.75;
+  transition: 0.4s;
+  opacity: 1;
+}
+
+.client-logo img:hover {
+  filter: none;
+  transform: scale(1.12);
+  transition: 0.4s;
+}
+
+/* Pausar scroll */
+.clients-wrapper:hover .clients-track {
+  animation-play-state: paused;
+}
+
+/* Animacion infinita limpia */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
